@@ -1,10 +1,10 @@
 enable_lights:
   default: true
-  description: "Enable lights?"
+  description: "Show the smashable glass aircraft garland?"
 
 enable_hats:
   default: true
-  description: "Show hat on avatars?"
+  description: "Show festive aviation headgear on avatars?"
 
 enable_decoration_image:
   default: true

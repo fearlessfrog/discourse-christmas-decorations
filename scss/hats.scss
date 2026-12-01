@@ -1,80 +1,44 @@
-// Christmas Hats
-// *------------------------------------------------*
 @if $enable-hats == "true" {
-  .topic-avatar {
+  /* Scope the artwork to an avatar-sized link. Discourse's mobile Latest row
+     puts the only poster link in .pull-left. Bulk-select replaces that link. */
+  :is(
+    .topic-list .topic-list-data .pull-left a:has(img.avatar),
+    .topic-list .posters > a.latest:has(img.avatar),
+    .topic-list .posters > a:only-of-type:has(img.avatar),
+    .latest-topic-list-item .topic-poster > a:has(img.avatar),
+    .topic-avatar .post-avatar a:has(img.avatar),
+    .topic-avatar > a:has(img.avatar)
+  ) {
     position: relative;
+    display: inline-block;
+    line-height: 0;
+    vertical-align: middle;
+    overflow: visible;
   }
-
-  .topic-avatar .post-avatar a::after {
-    content: "";
-    position: absolute;
-    top: -62%;
-    left: -27%;
-    width: 130%;
-    height: 100%;
-    background: url($hat) no-repeat center;
-    background-size: contain;
+  :is(
+    .topic-list .topic-list-data .pull-left a:has(img.avatar),
+    .topic-list .posters > a.latest:has(img.avatar),
+    .topic-list .posters > a:only-of-type:has(img.avatar),
+    .latest-topic-list-item .topic-poster > a:has(img.avatar),
+    .topic-avatar .post-avatar a:has(img.avatar),
+    .topic-avatar > a:has(img.avatar),
+    #current-user :is(a,button):has(> img.avatar),
+    #current-user :is(a,button) > div:has(> img.avatar)
+  )::after {
+    content: ""; display: block; position: absolute; z-index: 1;
+    pointer-events: none; width: 119%; aspect-ratio: 80 / 46;
+    left: -9.5%; top: -32%; transform: rotate(-8deg);
+    background-image: url($headgear);
+    background-repeat: no-repeat; background-size: 400% 100%;
+    background-position: var(--mf-hat, 0%) center;
   }
-
-  .topic-post:nth-of-type(2n) .post-avatar a::after {
-    transform: rotate(-5deg) translateX(-4px);
-  }
-
-  .topic-post:nth-of-type(3n) .post-avatar a::after {
-    transform: scaleX(-1) rotate(5deg) translateX(-8px);
-  }
-
-  .topic-post:nth-of-type(5n) .post-avatar a::after {
-    transform: rotate(5deg) translateX(4px);
-  }
-
-  .topic-list {
-    .posters > a.latest {
-      position: relative;
-    }
-    .posters > a.latest::after {
-      content: "";
-      position: absolute;
-      top: -14px;
-      left: -5px;
-      width: 32px;
-      height: 24px;
-      background: url($hat) no-repeat center;
-      background-size: contain;
-    }
-  }
-
-  .topic-list tr:nth-of-type(3n) .posters > a.latest::after {
-    transform: scaleX(-1);
-    left: 2px;
-  }
-
-  #current-user > a {
-    & > div {
-      position: relative;
-    }
-    & > div::after {
-      content: "";
-      position: absolute;
-      display: block;
-      top: -28px;
-      left: -10px;
-      width: 45px;
-      height: 45px;
-      background: url($hat) no-repeat center;
-      background-size: contain;
-    }
-  }
-
-  .latest-topic-list-item .topic-poster > a::after {
-    content: "";
-    position: absolute;
-    display: block;
-    top: -25px;
-    left: -5px;
-    width: 80%;
-    height: 80%;
-    background: url($hat) no-repeat center;
-    background-size: contain;
+  #current-user :is(a,button):has(> img.avatar),
+  #current-user :is(a,button) > div:has(> img.avatar) { position: relative; }
+  :is(.topic-list-item,.topic-post,.latest-topic-list-item):nth-of-type(4n + 2) { --mf-hat: 33.33333%; }
+  :is(.topic-list-item,.topic-post,.latest-topic-list-item):nth-of-type(4n + 3) { --mf-hat: 66.66667%; }
+  :is(.topic-list-item,.topic-post,.latest-topic-list-item):nth-of-type(4n) { --mf-hat: 100%; }
+  /* The header button may include padding around its avatar. */
+  #current-user :is(a,button):has(> img.avatar)::after {
+    width: 2.35em; left: calc(50% - 1.175em); top: -5%;
   }
 }
