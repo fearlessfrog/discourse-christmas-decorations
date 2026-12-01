@@ -27,18 +27,35 @@
   )::after {
     content: ""; display: block; position: absolute; z-index: 1;
     pointer-events: none; width: 119%; aspect-ratio: 80 / 46;
-    left: -9.5%; top: -32%; transform: rotate(-8deg);
+    left: -9.5%; top: var(--mf-hat-top, -32%); transform: rotate(-8deg);
     background-image: url($headgear);
     background-repeat: no-repeat; background-size: 400% 100%;
     background-position: var(--mf-hat, 0%) center;
   }
   #current-user :is(a,button):has(> img.avatar),
   #current-user :is(a,button) > div:has(> img.avatar) { position: relative; }
-  :is(.topic-list-item,.topic-post,.latest-topic-list-item):nth-of-type(4n + 2) { --mf-hat: 33.33333%; }
-  :is(.topic-list-item,.topic-post,.latest-topic-list-item):nth-of-type(4n + 3) { --mf-hat: 66.66667%; }
-  :is(.topic-list-item,.topic-post,.latest-topic-list-item):nth-of-type(4n) { --mf-hat: 100%; }
-  /* The header button may include padding around its avatar. */
-  #current-user :is(a,button):has(> img.avatar)::after {
-    width: 2.35em; left: calc(50% - 1.175em); top: -5%;
+  :is(.topic-list-item,.topic-post,.latest-topic-list-item):nth-of-type(4n + 2) { --mf-hat: 33.33333%; --mf-large-hat-top: -32%; }
+  :is(.topic-list-item,.topic-post,.latest-topic-list-item):nth-of-type(4n + 3) { --mf-hat: 66.66667%; --mf-large-hat-top: -17%; }
+  :is(.topic-list-item,.topic-post,.latest-topic-list-item):nth-of-type(4n) { --mf-hat: 100%; --mf-large-hat-top: -25%; }
+  /* Larger post and single-poster avatars have room to seat the earcups
+     and lenses. Compact desktop poster groups use the original placement. */
+  .topic-avatar, .topic-list .topic-list-data .pull-left,
+  .latest-topic-list-item .topic-poster {
+    --mf-hat-top: var(--mf-large-hat-top, -18%);
+  }
+  /* Center the goggles over the header avatar, including padded buttons. */
+  :is(
+    #current-user :is(a,button):has(> img.avatar),
+    #current-user :is(a,button) > div:has(> img.avatar)
+  )::after {
+    width: var(--mf-header-goggles-width, 100%);
+    top: var(--mf-header-goggles-top, -10%);
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+  }
+
+  #current-user :is(a,button):has(> img.avatar) {
+    --mf-header-goggles-width: 80%;
+    --mf-header-goggles-top: 5%;
   }
 }
